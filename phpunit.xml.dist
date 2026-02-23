@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         colors="true"
+         bootstrap="tests/bootstrap.php"
+>
+    <testsuites>
+        <testsuite name="Application Test Suite">
+            <directory>tests</directory>
+        </testsuite>
+    </testsuites>
+
+    <php>
+        <!-- Symfony reads these primarily from $_SERVER; use <server> to ensure they're set -->
+        <server name="KERNEL_CLASS" value="App\Kernel"/>
+        <server name="APP_ENV" value="test"/>
+        <server name="APP_DEBUG" value="1"/>
+        <server name="DATABASE_URL" value="mysql://symfony:symfony@mysql:3306/fund_transfer_test?serverVersion=8.0&amp;charset=utf8mb4"/>
+        <server name="REDIS_URL" value="redis://redis:6379"/>
+    </php>
+</phpunit>
